@@ -1,0 +1,796 @@
+/* =========================
+   Ranking Page
+========================= */
+
+.ranking-page {
+  position: relative;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: calc(100vh - 72px);
+
+  margin: 0;
+
+  padding:
+    78px
+    max(32px, calc((100vw - 1080px) / 2))
+    110px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 8% 10%,
+      rgba(111, 123, 247, 0.15),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 92% 72%,
+      rgba(154, 163, 255, 0.15),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #fafaff 34%,
+      #f2f3ff 70%,
+      #fafaff 100%
+    );
+}
+
+
+/* =========================
+   Background grid
+========================= */
+
+.ranking-page::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(94, 106, 210, 0.028) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(94, 106, 210, 0.028) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 88%
+    );
+}
+
+.ranking-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================
+   제목
+========================= */
+
+.ranking-title-section {
+  margin-bottom: 38px;
+}
+
+.ranking-eyebrow {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #6672df;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  letter-spacing: 0.16em;
+}
+
+.ranking-main-title {
+  margin:
+    0
+    0
+    14px;
+
+  font-size:
+    clamp(
+      38px,
+      4vw,
+      50px
+    );
+
+  font-weight: 820;
+
+  line-height: 1.12;
+
+  letter-spacing: -2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #111827 0%,
+      #1d2a4a 38%,
+      #5e6ad2 100%
+    );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.ranking-title-section p {
+  max-width: 600px;
+
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================
+   요약
+========================= */
+
+.ranking-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 26px;
+
+  padding:
+    16px
+    18px;
+
+  background:
+    rgba(255, 255, 255, 0.65);
+
+  border:
+    1px solid
+    rgba(216, 220, 236, 0.85);
+
+  border-radius: 12px;
+
+  color: #475467;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  backdrop-filter: blur(12px);
+}
+
+.ranking-summary-info {
+  color: #98a2b3;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* =========================
+   선택 기업
+========================= */
+
+.searched-company-section {
+  margin-bottom: 0;
+}
+
+.selected-company-label {
+  margin:
+    0
+    0
+    11px;
+
+  color: #5e6ad2;
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+
+/* =========================
+   랭킹 리스트
+========================= */
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =========================
+   카드
+========================= */
+
+.rank-card {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    58px
+    minmax(220px, 1fr)
+    220px
+    76px;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 100px;
+
+  padding:
+    20px
+    24px;
+
+  background:
+    rgba(255, 255, 255, 0.9);
+
+  border:
+    1px solid
+    rgba(216, 220, 236, 0.95);
+
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 30px
+    rgba(56, 65, 120, 0.045);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.rank-card:hover {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(
+      94,
+      106,
+      210,
+      0.3
+    );
+
+  box-shadow:
+    0 16px 38px
+    rgba(56, 65, 120, 0.09);
+}
+
+
+/* =========================
+   순위
+========================= */
+
+.rank-number {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f3f4fa;
+
+  color: #485467;
+
+  border:
+    1px solid
+    #e6e8f0;
+
+  border-radius: 11px;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+
+/* =========================
+   회사 정보
+========================= */
+
+.rank-company-content {
+  min-width: 0;
+}
+
+.rank-company-title-row {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 7px;
+}
+
+.rank-company-title-row h2 {
+  margin: 0;
+
+  color: #172033;
+
+  font-size: 18px;
+  font-weight: 750;
+
+  letter-spacing: -0.5px;
+}
+
+.rank-company-meta {
+  margin: 0;
+
+  color: #98a2b3;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   점수
+========================= */
+
+.rank-score-area {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.rank-score-area strong {
+  color: #172033;
+
+  font-size: 19px;
+  font-weight: 800;
+
+  text-align: right;
+}
+
+.rank-score-bar {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  background: #eceef5;
+
+  border-radius: 999px;
+}
+
+.rank-score-fill {
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #5866e1,
+      #7c87f4
+    );
+
+  border-radius: 999px;
+}
+
+
+/* =========================
+   상태
+========================= */
+
+.rank-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 60px;
+
+  padding:
+    7px
+    10px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.status-warning {
+  background: #fff1f2;
+  color: #dc2626;
+
+  border: 1px solid #fecdd3;
+}
+
+.status-normal {
+  background: #fff7ed;
+  color: #c2410c;
+
+  border: 1px solid #fed7aa;
+}
+
+.status-good {
+  background: #ecfdf5;
+  color: #059669;
+
+  border: 1px solid #a7f3d0;
+}
+
+
+/* =========================
+   상단 검색 기업
+========================= */
+
+.rank-card-selected {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(248, 249, 255, 0.96),
+      rgba(242, 244, 255, 0.96)
+    );
+
+  border:
+    2px solid
+    rgba(94, 106, 210, 0.58);
+
+  box-shadow:
+    0 16px 38px
+    rgba(94, 106, 210, 0.11);
+}
+
+.selected-rank-number {
+  background:
+    linear-gradient(
+      135deg,
+      #5866e1,
+      #7682f3
+    );
+
+  color: #ffffff;
+
+  border-color: transparent;
+}
+
+
+/* =========================
+   전체 랭킹 검색기업
+========================= */
+
+.rank-card-highlight {
+  background:
+    rgba(
+      246,
+      247,
+      255,
+      0.95
+    );
+
+  border-color:
+    rgba(
+      94,
+      106,
+      210,
+      0.45
+    );
+
+  box-shadow:
+    inset 4px 0 0
+    #5e6ad2;
+}
+
+
+/* =========================
+   선택 배지
+========================= */
+
+.selected-company-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding:
+    4px
+    8px;
+
+  background: #eef0ff;
+
+  color: #5e6ad2;
+
+  border:
+    1px solid
+    #dfe2ff;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   전년 대비 추세
+========================= */
+
+.company-trend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 18px;
+  height: 18px;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  line-height: 1;
+}
+
+.trend-up {
+  color: #ef4444;
+}
+
+.trend-same {
+  color: #98a2b3;
+
+  font-size: 15px;
+}
+
+.trend-down {
+  color: #3b82f6;
+}
+
+
+/* =========================
+   전체 랭킹 구분선
+========================= */
+
+.ranking-divider {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  margin:
+    38px
+    0
+    26px;
+
+  color: #344054;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  letter-spacing: -0.4px;
+}
+
+.ranking-divider::before,
+.ranking-divider::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    rgba(
+      152,
+      162,
+      179,
+      0.38
+    );
+}
+
+.ranking-divider span {
+  white-space: nowrap;
+}
+
+
+/* =========================
+   결과 없음
+========================= */
+
+.ranking-no-result {
+  margin:
+    24px
+    0;
+
+  padding: 28px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.86
+    );
+
+  border:
+    1px solid
+    rgba(
+      216,
+      220,
+      236,
+      0.95
+    );
+
+  border-radius: 14px;
+
+  color: #667085;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+.ranking-no-result strong {
+  color: #172033;
+}
+
+.ranking-no-result p {
+  margin:
+    8px
+    0
+    0;
+
+  color: #98a2b3;
+}
+
+
+/* =========================
+   Loading
+========================= */
+
+.ranking-loading {
+  padding:
+    120px
+    20px;
+
+  color: #667085;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 900px) {
+  .ranking-page {
+    padding:
+      62px
+      24px
+      90px;
+  }
+
+  .rank-card {
+    grid-template-columns:
+      52px
+      minmax(170px, 1fr)
+      160px
+      66px;
+
+    gap: 14px;
+
+    padding:
+      18px;
+  }
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 700px) {
+  .ranking-page {
+    padding:
+      46px
+      16px
+      72px;
+  }
+
+  .ranking-main-title {
+    font-size: 36px;
+
+    letter-spacing: -1.5px;
+  }
+
+  .ranking-title-section p {
+    font-size: 14px;
+  }
+
+  .ranking-summary {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 6px;
+  }
+
+  .rank-card {
+    grid-template-columns:
+      44px
+      1fr
+      auto;
+
+    gap: 12px;
+
+    min-height: auto;
+
+    padding: 17px;
+  }
+
+  .rank-number {
+    width: 38px;
+    height: 38px;
+
+    font-size: 15px;
+  }
+
+  .rank-company-title-row h2 {
+    font-size: 15px;
+  }
+
+  .rank-score-area {
+    grid-column:
+      2 / 4;
+
+    width: 100%;
+  }
+
+  .rank-score-area strong {
+    text-align: left;
+
+    font-size: 16px;
+  }
+
+  .rank-status {
+    grid-column: 3;
+    grid-row: 1;
+
+    min-width: 52px;
+
+    font-size: 11px;
+  }
+
+  .ranking-divider {
+    gap: 12px;
+
+    margin:
+      30px
+      0
+      20px;
+
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,95 @@
+:root {
+  --uw-bg: #f7f8fa;
+
+  --uw-surface-1: #ffffff;
+  --uw-surface-2: #f3f4f6;
+  --uw-surface-3: #eceef2;
+
+  --uw-border: #e2e5e9;
+  --uw-border-strong: #cfd4da;
+
+  --uw-text: #111318;
+  --uw-text-muted: #3f4650;
+  --uw-text-subtle: #737b87;
+  --uw-text-tertiary: #9ba3ae;
+
+  --uw-primary: #5e6ad2;
+  --uw-primary-hover: #6f7ae0;
+
+  --uw-success: #1f9d55;
+  --uw-warning: #d97706;
+  --uw-danger: #dc2626;
+
+  --uw-radius-button: 8px;
+  --uw-radius-card: 12px;
+  --uw-radius-panel: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+
+  background: var(--uw-bg);
+}
+
+body {
+  margin: 0;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--uw-bg);
+  color: var(--uw-text);
+
+  font-family:
+    Inter,
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  background: rgba(94, 106, 210, 0.18);
+  color: #111318;
+}

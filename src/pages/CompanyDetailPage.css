@@ -1,0 +1,948 @@
+/* =========================
+   Detail Page
+========================= */
+
+.detail-page {
+  position: relative;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: calc(100vh - 56px);
+
+  margin: 0;
+
+  padding:
+    72px
+    max(32px, calc((100vw - 1080px) / 2))
+    110px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(94, 106, 210, 0.17) 0%,
+      rgba(94, 106, 210, 0.07) 24%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 88% 78%,
+      rgba(130, 143, 255, 0.17) 0%,
+      rgba(130, 143, 255, 0.055) 28%,
+      transparent 52%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #fafaff 35%,
+      #f2f3ff 70%,
+      #fafaff 100%
+    );
+}
+
+
+/* =========================
+   Background grid
+========================= */
+
+.detail-page::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(94, 106, 210, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(94, 106, 210, 0.03) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.55),
+      transparent 95%
+    );
+}
+
+.detail-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================
+   Back Button
+========================= */
+
+.detail-back-button {
+  margin-bottom: 20px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    color 0.16s ease;
+}
+
+.detail-back-button:hover {
+  color: var(--uw-primary);
+}
+
+
+/* =========================
+   Company Summary
+========================= */
+
+.company-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 36px;
+
+  padding: 28px 32px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.86
+    );
+
+  border:
+    1px solid
+    rgba(
+      207,
+      212,
+      218,
+      0.9
+    );
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 20px 55px
+    rgba(
+      64,
+      72,
+      120,
+      0.08
+    );
+
+  backdrop-filter: blur(16px);
+}
+
+.company-summary-name {
+  min-width: 230px;
+}
+
+.company-summary-name h1 {
+  margin-bottom: 6px;
+
+  color: var(--uw-text);
+
+  font-size: 32px;
+  font-weight: 650;
+
+  letter-spacing: -1px;
+}
+
+.company-summary-name p {
+  margin: 0;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 14px;
+}
+
+
+/* =========================
+   Metrics
+========================= */
+
+.company-summary-metrics {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+.summary-metric {
+  min-width: 125px;
+
+  text-align: center;
+}
+
+.summary-metric > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.summary-metric strong {
+  color: var(--uw-primary);
+
+  font-size: 29px;
+  font-weight: 650;
+
+  letter-spacing: -0.8px;
+}
+
+.summary-metric strong small {
+  margin-left: 2px;
+
+  color: var(--uw-text-tertiary);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.summary-rank {
+  color: var(--uw-text) !important;
+
+  font-size: 22px !important;
+}
+
+.summary-divider {
+  width: 1px;
+  height: 48px;
+
+  background: var(--uw-border);
+}
+
+
+/* =========================
+   Status
+========================= */
+
+.summary-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 16px;
+
+  border-radius: 999px;
+
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.summary-status-주의 {
+  background: #fff1f2;
+  color: #dc2626 !important;
+
+  border: 1px solid #fecdd3;
+}
+
+.summary-status-보통 {
+  background: #fff7ed;
+  color: #c2410c !important;
+
+  border: 1px solid #fed7aa;
+}
+
+.summary-status-양호 {
+  background: #ecfdf5;
+  color: #059669 !important;
+
+  border: 1px solid #a7f3d0;
+}
+
+
+/* =========================
+   Scorecard Heading
+========================= */
+
+.scorecard-heading {
+  display: flex;
+  align-items: baseline;
+
+  gap: 10px;
+
+  margin:
+    34px
+    4px
+    14px;
+}
+
+.scorecard-heading h2 {
+  margin: 0;
+
+  color: var(--uw-text);
+
+  font-size: 19px;
+  font-weight: 650;
+
+  letter-spacing: -0.4px;
+}
+
+.scorecard-heading p {
+  margin: 0;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   Scorecard List
+========================= */
+
+.scorecard-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.scorecard-item {
+  overflow: hidden;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.86
+    );
+
+  border:
+    1px solid
+    rgba(
+      207,
+      212,
+      218,
+      0.86
+    );
+
+  border-radius: 14px;
+
+  backdrop-filter: blur(14px);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.scorecard-item:hover {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
+    );
+
+  border-color:
+    rgba(
+      94,
+      106,
+      210,
+      0.25
+    );
+}
+
+.scorecard-item-open {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.96
+    );
+
+  border-color:
+    rgba(
+      94,
+      106,
+      210,
+      0.32
+    );
+
+  box-shadow:
+    0 18px 45px
+    rgba(
+      64,
+      72,
+      120,
+      0.08
+    );
+}
+
+
+/* =========================
+   Scorecard Summary
+========================= */
+
+.scorecard-summary {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 20px 24px;
+
+  border: none;
+  background: transparent;
+
+  color: inherit;
+
+  text-align: left;
+}
+
+.scorecard-title {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.scorecard-title > div {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.scorecard-title strong {
+  color: var(--uw-text);
+
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.scorecard-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background:
+    rgba(
+      94,
+      106,
+      210,
+      0.07
+    );
+
+  border:
+    1px solid
+    rgba(
+      94,
+      106,
+      210,
+      0.1
+    );
+
+  border-radius: 10px;
+
+  font-size: 18px;
+}
+
+
+/* =========================
+   Missing Account
+========================= */
+
+.not-reflected-badge {
+  padding: 4px 8px;
+
+  background: #fff1f2;
+  color: #dc2626;
+
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   Score Right
+========================= */
+
+.scorecard-right {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.scorecard-score {
+  min-width: 74px;
+
+  color: var(--uw-text);
+
+  font-size: 22px;
+  font-weight: 650;
+
+  text-align: right;
+
+  letter-spacing: -0.5px;
+}
+
+.scorecard-score small {
+  color: var(--uw-text-tertiary);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.scorecard-arrow {
+  width: 22px;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 17px;
+
+  text-align: center;
+}
+
+
+/* =========================
+   Expanded Detail
+========================= */
+
+.scorecard-detail {
+  padding:
+    0
+    24px
+    24px;
+}
+
+
+/* =========================
+   Progress
+========================= */
+
+.category-progress {
+  width: 100%;
+  height: 6px;
+
+  margin-bottom: 24px;
+
+  overflow: hidden;
+
+  background: var(--uw-surface-3);
+
+  border-radius: 999px;
+}
+
+.category-progress-fill {
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--uw-primary),
+      #828fff
+    );
+
+  border-radius: 999px;
+
+  transition:
+    width 0.35s ease;
+}
+
+
+/* =========================
+   Evidence
+========================= */
+
+.evidence-columns {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 16px;
+}
+
+.evidence-section {
+  min-width: 0;
+
+  padding: 20px;
+
+  background:
+    rgba(
+      247,
+      248,
+      250,
+      0.82
+    );
+
+  border:
+    1px solid
+    var(--uw-border);
+
+  border-radius: 10px;
+}
+
+.evidence-title {
+  margin-bottom: 12px;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+}
+
+.evidence-main-text {
+  margin-bottom: 12px;
+
+  color: var(--uw-text-muted);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1.65;
+}
+
+.evidence-source-text {
+  margin: 0;
+
+  color: var(--uw-text-tertiary);
+
+  font-size: 11px;
+}
+
+
+/* =========================
+   Financial Evidence
+========================= */
+
+.financial-account-row {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+}
+
+.financial-account-row
+.evidence-main-text {
+  margin-bottom: 0;
+}
+
+.financial-note {
+  padding: 4px 7px;
+
+  background: #ffffff;
+  color: var(--uw-text-subtle);
+
+  border: 1px solid var(--uw-border);
+  border-radius: 6px;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.financial-amount {
+  margin: 12px 0 0;
+
+  color: var(--uw-text);
+
+  font-size: 18px;
+  font-weight: 650;
+}
+
+
+/* =========================
+   Fact Check
+========================= */
+
+.factcheck-section {
+  position: relative;
+
+  margin-top: 16px;
+
+  padding:
+    17px
+    18px
+    17px
+    20px;
+
+  background:
+    rgba(
+      247,
+      247,
+      255,
+      0.9
+    );
+
+  border:
+    1px solid
+    rgba(
+      94,
+      106,
+      210,
+      0.13
+    );
+
+  border-radius: 10px;
+}
+
+.factcheck-section::before {
+  content: "";
+
+  position: absolute;
+
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+
+  width: 3px;
+
+  background: var(--uw-primary);
+
+  border-radius: 999px;
+}
+
+.factcheck-section p {
+  margin: 0;
+
+  color: var(--uw-text-muted);
+
+  font-size: 12px;
+
+  line-height: 1.65;
+}
+
+.factcheck-label {
+  margin-bottom: 6px !important;
+
+  color: var(--uw-primary) !important;
+
+  font-size: 10px !important;
+  font-weight: 700 !important;
+
+  letter-spacing: 0.05em;
+}
+
+
+/* =========================
+   Source Links
+========================= */
+
+.scorecard-links {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 17px;
+}
+
+.scorecard-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 12px;
+
+  background: #ffffff;
+  color: var(--uw-primary);
+
+  border:
+    1px solid
+    rgba(
+      94,
+      106,
+      210,
+      0.24
+    );
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.scorecard-links a:hover {
+  background: #f4f5ff;
+
+  border-color:
+    rgba(
+      94,
+      106,
+      210,
+      0.45
+    );
+}
+
+
+/* =========================
+   Empty
+========================= */
+
+.detail-empty-card {
+  padding: 48px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.86
+    );
+
+  border:
+    1px dashed
+    var(--uw-border-strong);
+
+  border-radius: 14px;
+
+  text-align: center;
+
+  backdrop-filter: blur(12px);
+}
+
+.detail-empty-card strong {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--uw-text-muted);
+}
+
+.detail-empty-card p {
+  margin: 0;
+
+  color: var(--uw-text-subtle);
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 850px) {
+  .detail-page {
+    padding:
+      60px
+      24px
+      90px;
+  }
+
+  .company-summary-card {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .company-summary-metrics {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .summary-divider {
+    display: none;
+  }
+
+  .evidence-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 620px) {
+  .detail-page {
+    padding:
+      44px
+      18px
+      70px;
+  }
+
+  .company-summary-card {
+    padding: 22px;
+  }
+
+  .company-summary-metrics {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .summary-metric {
+    text-align: left;
+  }
+
+  .scorecard-summary {
+    align-items: flex-start;
+
+    padding: 18px;
+  }
+
+  .scorecard-right {
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+  }
+
+  .scorecard-detail {
+    padding:
+      0
+      18px
+      18px;
+  }
+
+  .scorecard-links {
+    flex-direction: column;
+  }
+
+  .scorecard-links a {
+    width: 100%;
+  }
+}
